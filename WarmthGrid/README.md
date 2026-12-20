@@ -9,7 +9,8 @@ Built for **WeMakeDevs AWS Winter Hacks** (Dec 17–20, 2026).
 - **Slide Deck (HTML):** https://amguru2007.github.io/warmthgrid-aws-winter-hacks/presentation.html
 - **Slide Deck (PowerPoint `.pptx`):** [`WarmthGrid_Presentation.pptx`](WarmthGrid_Presentation.pptx)
 - **Optional AWS API Endpoint:** `https://<your-api-id>.execute-api.ap-south-1.amazonaws.com` *(if deploying the SAM/CloudFormation backend)*
-- **Demo Video (under 3 min):** [`WarmthGrid_Demo.mp4`](WarmthGrid_Demo.mp4)
+- **Demo Video (YouTube, 2:34):** https://www.youtube.com/watch?v=K5c1a8PweO8
+- **Local Demo Video Copy:** [`WarmthGrid_Demo.mp4`](WarmthGrid_Demo.mp4)
 - **Slide Deck:** [`presentation.html`](presentation.html)
 - **Full Writeup (PDF):** [`submission_documentation.pdf`](submission_documentation.pdf)
 - **Demo Video Script (2:30):** [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md)
