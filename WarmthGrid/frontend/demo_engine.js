@@ -115,6 +115,10 @@
   }
 
   const db = loadState();
+  // Auto-seed demo data on first static visit so judges never see an empty screen
+  if (!db.shelters.length && !db.donations.length) {
+    seedDemo();
+  }
 
   function buildDashboard() {
     const urgOrder = { critical: 0, high: 1, medium: 2, low: 3 };

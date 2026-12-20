@@ -29,6 +29,7 @@ jobs:
           mkdir -p _site/docs
           cp -r WarmthGrid/frontend/* _site/
           cp WarmthGrid/presentation.html _site/presentation.html
+          cp WarmthGrid/WarmthGrid_Presentation.pptx _site/WarmthGrid_Presentation.pptx
           cp WarmthGrid/docs/architecture.svg _site/docs/architecture.svg
           touch _site/.nojekyll
 
