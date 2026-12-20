@@ -13,7 +13,8 @@ Gets donated winter blankets and jackets to the coldest night shelters first —
 
 ## Links
 - **Public GitHub Repository:** https://github.com/AMGURU2007/warmthgrid-aws-winter-hacks
-- **Live Demo URL (AWS Amplify):** `https://<paste-your-amplify-url-after-step-3>`
+- **Live Demo URL (GitHub Pages):** https://amguru2007.github.io/warmthgrid-aws-winter-hacks/
+- **Slide Deck:** https://amguru2007.github.io/warmthgrid-aws-winter-hacks/presentation.html
 - **Demo Video URL (YouTube, under 3 min, Public or Unlisted):** `https://<paste-your-youtube-url>`
 
 ---

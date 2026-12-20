@@ -5,8 +5,9 @@
 Built for **WeMakeDevs AWS Winter Hacks** (Dec 17–20, 2026).
 
 - **Public GitHub Repo:** https://github.com/AMGURU2007/warmthgrid-aws-winter-hacks
-- **Live Demo (AWS Amplify):** `https://<your-amplify-url-after-deploy>` *(updated after running `deploy.ps1` / Amplify setup)*
-- **Live API (API Gateway HTTP API v2):** `https://<your-api-id>.execute-api.ap-south-1.amazonaws.com`
+- **Live Web App (GitHub Pages):** https://amguru2007.github.io/warmthgrid-aws-winter-hacks/
+- **Slide Deck (GitHub Pages):** https://amguru2007.github.io/warmthgrid-aws-winter-hacks/presentation.html
+- **Optional AWS API Endpoint:** `https://<your-api-id>.execute-api.ap-south-1.amazonaws.com` *(if deploying the SAM/CloudFormation backend)*
 - **Demo Video (under 3 min):** [`WarmthGrid_Demo.mp4`](WarmthGrid_Demo.mp4)
 - **Slide Deck:** [`presentation.html`](presentation.html)
 - **Full Writeup (PDF):** [`submission_documentation.pdf`](submission_documentation.pdf)
@@ -107,7 +108,17 @@ cd WarmthGrid
 
 If you prefer AWS SAM CLI, `backend/template.yaml` is also included (`sam build && sam deploy --guided`).
 
-To host the frontend on **AWS Amplify**:
+### Hosting on GitHub Pages (Included, Zero Cost)
+The repo includes [`.github/workflows/deploy-pages.yml`](../.github/workflows/deploy-pages.yml). On GitHub Pages, `frontend/demo_engine.js` automatically takes over with `localStorage` persistence, real browser calls to Open-Meteo, the exact same 0–100 priority allocation math, and atomic version-checked double-claim simulation — zero 404s and zero signup wall.
+
+To turn it on (2 clicks):
+1. Open your repo **Settings → Pages**.
+2. Under **Build and deployment → Source**, pick **GitHub Actions**.
+3. The live site deploys automatically to `https://amguru2007.github.io/warmthgrid-aws-winter-hacks/` (including `presentation.html` and `docs/architecture.svg`).
+
+When you want to point the same frontend at live AWS Lambda + DynamoDB later, run `.\deploy.ps1 -Region ap-south-1 -Seed` to populate `frontend/config.js` with `window.WARMTHGRID_API_BASE`.
+
+To host the frontend on **AWS Amplify** (optional):
 1. Open the AWS Amplify Console → **Create new app** → choose **GitHub**.
 2. Select **`AMGURU2007/warmthgrid-aws-winter-hacks`** (`main` branch).
 3. Set the Amplify app root to `WarmthGrid` (or copy `amplify.yml` to root) so it publishes `frontend/` with zero build step — click **Save and deploy**.

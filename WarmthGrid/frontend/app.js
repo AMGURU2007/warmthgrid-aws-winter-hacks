@@ -2,6 +2,12 @@
   "use strict";
 
   const API_BASE = (window.WARMTHGRID_API_BASE || "").replace(/\/$/, "");
+  const IS_STATIC_HOST =
+    !API_BASE &&
+    (location.protocol === "file:" ||
+      location.hostname.endsWith(".github.io") ||
+      Boolean(window.WARMTHGRID_FORCE_DEMO_ENGINE));
+  let usingBrowserEngine = IS_STATIC_HOST;
   const state = {
     dashboard: null,
     activePlan: [],
@@ -29,22 +35,38 @@
   }
 
   async function api(path, options = {}) {
+    if (usingBrowserEngine && window.WarmthGridDemoEngine) {
+      return window.WarmthGridDemoEngine.handle(path, options);
+    }
     const url = `${API_BASE}${path}`;
-    const res = await fetch(url, {
-      ...options,
-      headers: {
-        "Content-Type": "application/json",
-        ...(options.headers || {}),
-      },
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) {
-      const err = new Error(data.error || `HTTP ${res.status}`);
-      err.status = res.status;
-      err.data = data;
+    try {
+      const res = await fetch(url, {
+        ...options,
+        headers: {
+          "Content-Type": "application/json",
+          ...(options.headers || {}),
+        },
+      });
+      const contentType = res.headers.get("content-type") || "";
+      if (!API_BASE && res.status === 404 && !contentType.includes("application/json") && window.WarmthGridDemoEngine) {
+        usingBrowserEngine = true;
+        return window.WarmthGridDemoEngine.handle(path, options);
+      }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const err = new Error(data.error || `HTTP ${res.status}`);
+        err.status = res.status;
+        err.data = data;
+        throw err;
+      }
+      return data;
+    } catch (err) {
+      if (!API_BASE && !err.status && window.WarmthGridDemoEngine) {
+        usingBrowserEngine = true;
+        return window.WarmthGridDemoEngine.handle(path, options);
+      }
       throw err;
     }
-    return data;
   }
 
   function setBusy(btn, busy, label) {
@@ -95,6 +117,9 @@
     if (d.mode === "dynamodb") {
       pill.textContent = `AWS live · ${d.region}`;
       pill.classList.add("aws");
+    } else if (d.mode === "github-pages-demo") {
+      pill.textContent = "GitHub Pages · interactive";
+      pill.classList.remove("aws");
     } else {
       pill.textContent = "local replica";
       pill.classList.remove("aws");
