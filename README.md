@@ -4,6 +4,7 @@
 
 Built for **WeMakeDevs AWS Winter Hacks** (Dec 17–20, 2026).
 
+- **Public GitHub Repo:** https://github.com/AMGURU2007/warmthgrid-aws-winter-hacks
 - **Live Demo (AWS Amplify):** `https://<your-amplify-url-after-deploy>` *(updated after running `deploy.ps1` / Amplify setup)*
 - **Live API (API Gateway HTTP API v2):** `https://<your-api-id>.execute-api.ap-south-1.amazonaws.com`
 - **Slide Deck:** [`presentation.html`](presentation.html)
@@ -103,9 +104,9 @@ You don't need to install AWS CLI or SAM CLI manually. `deploy.ps1` (Windows) or
 If you prefer AWS SAM CLI, `backend/template.yaml` is also included (`sam build && sam deploy --guided`).
 
 To host the frontend on **AWS Amplify**:
-1. Push this repo to GitHub.
-2. In AWS Amplify Console → **Create new app** → connect your GitHub repo.
-3. Amplify automatically picks up `amplify.yml` (publishes `frontend/` with zero build step).
+1. Open the AWS Amplify Console → **Create new app** → choose **GitHub**.
+2. Select **`AMGURU2007/warmthgrid-aws-winter-hacks`** (`main` branch).
+3. Amplify automatically detects `amplify.yml` (publishes `frontend/` with zero build step) — click **Save and deploy**.
 
 ---
 

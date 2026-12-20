@@ -66,4 +66,9 @@ Before hitting record:
 **On screen:** Cut back to WarmthGrid dashboard (or the final slide of `presentation.html`).
 
 **Say:**
-> "WarmthGrid runs entirely on AWS Free Tier, passes seven automated unit and concurrency tests, and ships with a one-command CloudFormation deploy. Repo and docs are linked below — thanks for watching."
+> "WarmthGrid runs entirely on AWS Free Tier, passes seven automated unit and concurrency tests, and ships with a one-command CloudFormation deploy. The public repo and docs are linked below — thanks for watching."
+
+**Video Description Links to Paste:**
+- GitHub Repo: `https://github.com/AMGURU2007/warmthgrid-aws-winter-hacks`
+- Live App (AWS Amplify): `https://<your-amplify-url>`
+- Writeup PDF & Slide Deck: inside the repo (`submission_documentation.pdf`, `presentation.html`)
