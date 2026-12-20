@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WarmthGrid — Winter Shelter &amp; Blanket Relief Coordinator</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2c.5 4.2-3 6.1-3 10a5 5 0 0 0 10 0c0-3.2-2.2-5.4-3-8.5-.4 1.6-1.5 2.4-2.5 2.4.1-1.5-.3-2.9-1.5-3.9z"/>
+            <path d="M5 19h14"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">
+            WarmthGrid
+            <span id="modePill" class="mode-pill">connecting...</span>
+          </div>
+          <div class="brand-sub">Winter blanket &amp; shelter dispatch desk</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btnLoadDemo" class="btn btn-primary" type="button">Load Demo Data</button>
+        <button id="btnWeatherCheck" class="btn btn-cold" type="button">Cold-Wave Check</button>
+        <button id="btnTheme" class="btn btn-icon" type="button" title="Toggle light/dark theme" aria-label="Toggle theme">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-strip">
+      <div>
+        <h1>Get warm gear to the coldest shelters first.</h1>
+        <p>Matches donated blankets, jackets, heaters, and mats to night shelters by wind-chill drop, urgency, coverage gap, and distance. Every stock claim runs behind an atomic version lock so two volunteers can't double-claim the same bundle.</p>
+      </div>
+      <div class="hero-meta">
+        <span class="tag">Zero login wall</span>
+        <span class="tag">Open-Meteo live temp</span>
+        <span class="tag mono">Threshold &le; 6.0&deg;C</span>
+      </div>
+    </section>
+
+    <section class="kpi-grid" aria-label="Summary metrics">
+      <div class="kpi-card">
+        <div class="kpi-label">Active Shelters</div>
+        <div id="kpiShelters" class="kpi-value">0</div>
+        <div id="kpiColdWave" class="kpi-foot">0 in cold-wave zone</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Coldest Feels-Like</div>
+        <div id="kpiColdest" class="kpi-value cold">--</div>
+        <div id="kpiColdestSub" class="kpi-foot">Waiting for data</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Open Deficit</div>
+        <div id="kpiDeficit" class="kpi-value warm">0</div>
+        <div id="kpiCoverage" class="kpi-foot">0% fulfilled</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Ready Donor Stock</div>
+        <div id="kpiStock" class="kpi-value ok">0</div>
+        <div id="kpiAlerts" class="kpi-foot">0 alerts logged</div>
+      </div>
+    </section>
+
+    <section id="emptyBanner" class="empty-banner">
+      <h2>No shelters loaded yet</h2>
+      <p>Click below to seed 6 realistic North India winter night shelters (Delhi, Srinagar, Amritsar, Lucknow, Jaipur) and 7 donor bundles so you can test the cold-wave check, priority allocator, and atomic race-condition guard in 10 seconds.</p>
+      <button id="btnEmptySeed" class="btn btn-primary" type="button">Load Live Demo Data</button>
+    </section>
+
+    <section id="workspaceGrid" class="workspace-grid hidden">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">North India Dispatch Corridor</h2>
+            <div class="card-sub">Shelter pin size tracks open deficit; dashed lines show active match routes</div>
+          </div>
+          <div class="controls-row">
+            <button id="btnSimulateDrop" class="btn btn-sm btn-cold" type="button">Simulate -4&deg;C Drop</button>
+          </div>
+        </div>
+        <div class="map-wrap">
+          <svg id="corridorMap" viewBox="0 0 680 360" role="img" aria-label="India winter relief corridor map"></svg>
+        </div>
+        <div class="map-legend">
+          <span class="legend-item"><span class="dot critical"></span>Critical / &le; 2.5&deg;C</span>
+          <span class="legend-item"><span class="dot high"></span>High / Cold Wave</span>
+          <span class="legend-item"><span class="dot normal"></span>Moderate</span>
+          <span class="legend-item"><span class="diamond"></span>Donor Collection Point</span>
+        </div>
+      </div>
+
+      <div class="side-stack">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Priority Allocation Solver</h2>
+              <div class="card-sub">35% cold · 25% urgency · 25% deficit · 15% distance</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="controls-row">
+              <select id="itemFilter" class="select-sm" aria-label="Filter item type">
+                <option value="">All items</option>
+                <option value="blankets">Blankets</option>
+                <option value="jackets">Jackets</option>
+                <option value="heaters">Heaters</option>
+                <option value="mats">Mats</option>
+              </select>
+              <button id="btnPreviewMatch" class="btn btn-sm" type="button">Preview Match</button>
+              <button id="btnCommitMatch" class="btn btn-sm btn-primary" type="button">Lock &amp; Dispatch</button>
+            </div>
+            <div id="planSummary" class="plan-summary-bar hidden"></div>
+            <div id="planList" class="plan-list">
+              <div class="cell-sub">Run <strong>Preview Match</strong> to see scored routes without touching inventory, or <strong>Lock &amp; Dispatch</strong> to commit atomically via DynamoDB version guards.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Double-Claim Lock Check</h2>
+              <div class="card-sub">Fires 2 simultaneous claims against the same bundle version</div>
+            </div>
+            <button id="btnSimRace" class="btn btn-sm" type="button">Simulate Race Condition</button>
+          </div>
+          <div class="card-body">
+            <div id="raceIdle" class="cell-sub">In DynamoDB, every claim runs with <code class="mono">quantity_available &gt;= :qty AND version = :expected_ver</code>. Click above to verify exactly one volunteer wins and the other gets <code class="mono">409 Conflict</code>.</div>
+            <div id="raceResult" class="race-result hidden"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tablesCard" class="card hidden">
+      <div class="card-head">
+        <div class="tabs" role="tablist" style="border-bottom:none; padding:0;">
+          <button class="tab-btn active" data-tab="shelters" type="button" role="tab">Shelter Needs (<span id="countShelters">0</span>)</button>
+          <button class="tab-btn" data-tab="donations" type="button" role="tab">Donor Bundles (<span id="countDonations">0</span>)</button>
+          <button class="tab-btn" data-tab="alerts" type="button" role="tab">Cold-Wave &amp; Dispatch Log (<span id="countAlerts">0</span>)</button>
+        </div>
+        <div class="controls-row">
+          <button id="btnAddShelter" class="btn btn-sm" type="button">+ Shelter Need</button>
+          <button id="btnAddDonation" class="btn btn-sm" type="button">+ Donor Bundle</button>
+        </div>
+      </div>
+
+      <div id="tabShelters" class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Shelter &amp; PIN</th>
+              <th>Temp / Feels Like</th>
+              <th>Urgency</th>
+              <th>Needs vs Fulfilled</th>
+              <th>Coverage</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="sheltersTbody"></tbody>
+        </table>
+      </div>
+
+      <div id="tabDonations" class="table-scroll hidden">
+        <table>
+          <thead>
+            <tr>
+              <th>Donor &amp; Pickup</th>
+              <th>Item</th>
+              <th>Stock Left</th>
+              <th>Status</th>
+              <th>Lock Ver</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="donationsTbody"></tbody>
+        </table>
+      </div>
+
+      <div id="tabAlerts" class="hidden">
+        <div id="alertsList" class="alert-list"></div>
+      </div>
+    </section>
+
+    <footer class="aws-footer">
+      <div class="aws-pills">
+        <span class="aws-pill">AWS Amplify</span>
+        <span class="aws-pill">API Gateway HTTP v2</span>
+        <span class="aws-pill">Lambda (Python 3.12)</span>
+        <span class="aws-pill">DynamoDB (3 tables)</span>
+        <span class="aws-pill">EventBridge</span>
+        <span class="aws-pill">SNS</span>
+        <span class="aws-pill">CloudWatch</span>
+      </div>
+      <div>
+        Weather: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0) ·
+        <a href="/presentation.html" target="_blank" rel="noopener">Slide Deck</a> ·
+        Built for WeMakeDevs AWS Winter Hacks 2026
+      </div>
+    </footer>
+  </main>
+
+  <!-- Add Shelter Modal -->
+  <div id="modalShelter" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalShelterTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalShelterTitle">Register Shelter Need</h3>
+        <button class="btn btn-sm" type="button" data-close="modalShelter">Close</button>
+      </div>
+      <form id="formShelter">
+        <div class="modal-body">
+          <div class="field">
+            <label for="shlName">Shelter Name</label>
+            <input id="shlName" class="input" required minlength="3" placeholder="e.g., Anand Vihar Night Shelter">
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="shlPin">6-Digit Indian PIN</label>
+              <input id="shlPin" class="input mono" required pattern="[1-8][0-9]{5}" placeholder="110092">
+            </div>
+            <div class="field">
+              <label for="shlUrgency">Urgency</label>
+              <select id="shlUrgency" class="input">
+                <option value="critical">Critical</option>
+                <option value="high" selected>High</option>
+                <option value="medium">Medium</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="shlBlankets">Blankets Needed</label>
+              <input id="shlBlankets" class="input mono" type="number" min="0" value="40">
+            </div>
+            <div class="field">
+              <label for="shlJackets">Jackets Needed</label>
+              <input id="shlJackets" class="input mono" type="number" min="0" value="20">
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="shlHeaters">Heaters Needed</label>
+              <input id="shlHeaters" class="input mono" type="number" min="0" value="3">
+            </div>
+            <div class="field">
+              <label for="shlMats">Mats Needed</label>
+              <input id="shlMats" class="input mono" type="number" min="0" value="25">
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn" type="button" data-close="modalShelter">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save Shelter</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Donation Modal -->
+  <div id="modalDonation" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalDonationTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalDonationTitle">Log Donor Bundle</h3>
+        <button class="btn btn-sm" type="button" data-close="modalDonation">Close</button>
+      </div>
+      <form id="formDonation">
+        <div class="modal-body">
+          <div class="field">
+            <label for="donName">Donor / Group Name</label>
+            <input id="donName" class="input" required minlength="2" placeholder="e.g., South Campus Hostel Drive">
+          </div>
+          <div class="field">
+            <label for="donPoint">Collection Point</label>
+            <input id="donPoint" class="input" required placeholder="e.g., North Gate Porch">
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="donPin">6-Digit PIN</label>
+              <input id="donPin" class="input mono" required pattern="[1-8][0-9]{5}" placeholder="110007">
+            </div>
+            <div class="field">
+              <label for="donItem">Item Type</label>
+              <select id="donItem" class="input">
+                <option value="blankets">Blankets</option>
+                <option value="jackets">Jackets</option>
+                <option value="heaters">Heaters</option>
+                <option value="mats">Mats</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="donQty">Quantity Available</label>
+            <input id="donQty" class="input mono" type="number" min="1" max="50000" value="30" required>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn" type="button" data-close="modalDonation">Cancel</button>
+          <button class="btn btn-primary" type="submit">Add Bundle</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Quick Claim Modal -->
+  <div id="modalClaim" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalClaimTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalClaimTitle">Claim Bundle Atomically</h3>
+        <button class="btn btn-sm" type="button" data-close="modalClaim">Close</button>
+      </div>
+      <form id="formClaim">
+        <input id="claimDonId" type="hidden">
+        <input id="claimExpVer" type="hidden">
+        <div class="modal-body">
+          <div id="claimMeta" class="cell-sub"></div>
+          <div class="field">
+            <label for="claimShelter">Target Shelter</label>
+            <select id="claimShelter" class="input" required></select>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="claimQty">Units to Claim</label>
+              <input id="claimQty" class="input mono" type="number" min="1" required>
+            </div>
+            <div class="field">
+              <label for="claimVolunteer">Volunteer Name</label>
+              <input id="claimVolunteer" class="input" value="Field Van 1" required>
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn" type="button" data-close="modalClaim">Cancel</button>
+          <button class="btn btn-primary" type="submit">Lock &amp; Claim</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

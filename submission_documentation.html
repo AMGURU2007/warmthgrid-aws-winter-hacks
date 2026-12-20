@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>WarmthGrid — Submission Documentation</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 12mm 13mm 12mm 13mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: #1B2430;
+      line-height: 1.38;
+      font-size: 8.8pt;
+      margin: 0;
+    }
+    .cover {
+      border-bottom: 3px solid #C24E1E;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+    }
+    .cover h1 {
+      margin: 0;
+      font-size: 22pt;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+    .cover .sub {
+      margin-top: 4px;
+      font-size: 9.5pt;
+      color: #4A5568;
+      max-width: 48ch;
+    }
+    .cover-meta {
+      text-align: right;
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 7.8pt;
+      color: #4A5568;
+      white-space: nowrap;
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+    .kpi {
+      background: #F6F3EC;
+      border: 1px solid #DCD6C9;
+      border-radius: 6px;
+      padding: 7px 10px;
+    }
+    .kpi .v {
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 13pt;
+      font-weight: 700;
+      color: #C24E1E;
+    }
+    .kpi .l {
+      font-size: 7pt;
+      color: #526071;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 1px;
+    }
+    h2 {
+      font-size: 11pt;
+      margin: 12px 0 5px;
+      padding-bottom: 3px;
+      border-bottom: 1px solid #DFD9CC;
+      letter-spacing: -0.01em;
+      color: #18202A;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-size: 9.2pt;
+      margin: 7px 0 3px;
+      color: #C24E1E;
+      break-after: avoid;
+    }
+    p { margin: 3px 0 6px; }
+    ul { margin: 3px 0 6px 16px; padding: 0; }
+    li { margin-bottom: 2px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 5px 0 9px;
+      font-size: 7.9pt;
+      page-break-inside: avoid;
+    }
+    th, td {
+      border: 1px solid #DCD6C9;
+      padding: 4.5px 6.5px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #F3EFE6;
+      font-size: 7.8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #334155;
+    }
+    .mono {
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 8.2pt;
+    }
+    .diagram-box {
+      border: 1px solid #DCD6C9;
+      border-radius: 7px;
+      padding: 6px;
+      background: #F7F5F0;
+      margin: 6px 0 8px;
+      page-break-inside: avoid;
+      text-align: center;
+    }
+    .diagram-box img {
+      width: 92%;
+      max-height: 225px;
+      object-fit: contain;
+      display: inline-block;
+    }
+    .code {
+      background: #F4F6F8;
+      border: 1px solid #D5DCE4;
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 7.4pt;
+      white-space: pre-wrap;
+      margin: 4px 0 7px;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .page-break {
+      page-break-before: always;
+    }
+    .disclosure {
+      background: #F6F3EC;
+      border-left: 3px solid #1E5F9E;
+      padding: 8px 10px;
+      border-radius: 0 6px 6px 0;
+      font-size: 8.2pt;
+      margin-top: 6px;
+    }
+    .foot {
+      margin-top: 12px;
+      padding-top: 6px;
+      border-top: 1px solid #DFD9CC;
+      font-size: 7.4pt;
+      color: #64748B;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <header class="cover">
+    <div>
+      <h1>WarmthGrid</h1>
+      <div class="sub">Real-time winter blanket &amp; shelter relief coordinator built on AWS serverless services for WeMakeDevs AWS Winter Hacks.</div>
+    </div>
+    <div class="cover-meta">
+      Event: Dec 17–20, 2026<br>
+      Stack: 6 AWS Services + CW<br>
+      Repo Date: 2026-12-20<br>
+      Cost: AWS Free Tier ($0)
+    </div>
+  </header>
+
+  <section class="kpi-strip">
+    <div class="kpi"><div class="v">6</div><div class="l">Core AWS Services</div></div>
+    <div class="kpi"><div class="v">18 KB</div><div class="l">Lambda Zip Size</div></div>
+    <div class="kpi"><div class="v">7 / 7</div><div class="l">QA Tests Passed</div></div>
+    <div class="kpi"><div class="v">0</div><div class="l">Double-Claims Allowed</div></div>
+  </section>
+
+  <h2>1. Executive Summary &amp; Problem</h2>
+  <p>Every winter across North India, neighborhood drives and college clubs gather plenty of blankets, jackets, mats, and heaters. Where relief breaks is the last-mile coordination run over chat threads: loud requests get served ahead of colder shelters, and two volunteers often leave to pick up the same pile at the same time.</p>
+  <p><strong>WarmthGrid</strong> replaces that guesswork with one lightweight dispatch desk (no login wall for judges, 1-click demo data, mobile + desktop ready). It ranks shelter requests by wind-chill temperature drop, urgency, coverage gap, and distance, watches PIN-code weather automatically on a schedule, and guards every stock claim with atomic DynamoDB conditional writes so double-claiming is impossible.</p>
+
+  <h2>2. System Architecture</h2>
+  <div class="diagram-box">
+    <img src="docs/architecture.svg" alt="WarmthGrid AWS Serverless Architecture">
+  </div>
+  <p>The frontend runs as a zero-bundler static SPA on <strong>AWS Amplify</strong>, talking over HTTPS to <strong>Amazon API Gateway (HTTP API v2)</strong>. All CRUD, scoring, and atomic claim logic lives inside a single 18 KB Python 3.12 Lambda (<span class="mono">warmthgrid-api</span>). A second scheduled Lambda (<span class="mono">warmthgrid-coldwave-monitor</span>) wakes up every 30 minutes via <strong>Amazon EventBridge</strong>, pulls 2 m temperature and wind readings from Open-Meteo (with graceful fallback on timeout), writes alerts to <strong>Amazon DynamoDB</strong>, and pushes notifications via <strong>Amazon SNS</strong>. Every event emits structured JSON to <strong>Amazon CloudWatch Logs</strong>.</p>
+
+  <h2>3. AWS Services Proof Matrix</h2>
+  <table>
+    <thead>
+      <tr><th>AWS Service</th><th>Resource</th><th>Exact Role</th><th>Free Tier Design</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>AWS Amplify</strong></td><td class="mono">amplify.yml → frontend/</td><td>HTTPS hosting of responsive SPA, zero login wall</td><td>Static files, no build bloat</td></tr>
+      <tr><td><strong>API Gateway</strong></td><td class="mono">warmthgrid-http-api</td><td>HTTP API v2 REST proxy + CORS headers</td><td>1M req/mo Free Tier</td></tr>
+      <tr><td><strong>AWS Lambda</strong></td><td class="mono">warmthgrid-api<br>warmthgrid-coldwave-monitor</td><td>Priority allocator, Open-Meteo check, atomic claims, EventBridge cron</td><td>Python 3.12, 256 MB, 18 KB zip</td></tr>
+      <tr><td><strong>DynamoDB</strong></td><td class="mono">WarmthGridShelters<br>WarmthGridDonations<br>WarmthGridAlerts</td><td>Stores shelter deficits, bundle stock, claim logs, version counters, and alerts</td><td>On-demand (<span class="mono">PAY_PER_REQUEST</span>)</td></tr>
+      <tr><td><strong>EventBridge</strong></td><td class="mono">warmthgrid-coldwave-schedule</td><td>Runs cold-wave scan every 30 minutes automatically</td><td>Standard scheduled rule</td></tr>
+      <tr><td><strong>SNS</strong></td><td class="mono">warmthgrid-dispatch-alerts</td><td>Publishes cold-wave (≤ 6°C) &amp; dispatch notifications</td><td>1M publishes/mo Always Free</td></tr>
+      <tr><td><strong>CloudWatch</strong></td><td class="mono">/aws/lambda/warmthgrid-*</td><td>Structured JSON audit logs for allocations &amp; blocked 409 conflicts</td><td>5 GB/mo Always Free</td></tr>
+    </tbody>
+  </table>
+
+  <h2>4. Core Engineering Logic</h2>
+  <div class="two-col">
+    <div>
+      <h3>Priority Allocation Solver</h3>
+      <p>Implemented in pure Python (<span class="mono">backend/src/allocator.py</span>) with zero heavy binaries so Lambda stays under 20 ms per solve. Each <span class="mono">(shelter, donation, item)</span> pair receives an explainable 0–100 score:</p>
+      <div class="code">score = 100 * (
+  0.35 * cold_severity      # feels-like drop below 12°C
++ 0.25 * urgency_vuln       # tier + elderly/infant ratio
++ 0.25 * deficit_ratio      # favors lowest coverage %
++ 0.15 * proximity          # 1 / (1 + km / 20)
+)</div>
+      <p>Deficits sort by severity first so critical sub-zero shelters always pick from scarce stock ahead of milder camps, splitting across multiple donor bundles cleanly via partial fills.</p>
+    </div>
+    <div>
+      <h3>Atomic Double-Claim Lock</h3>
+      <p>Directly solves the coordination failure highlighted in the Winter Hacks brief ("two volunteers claim the same bundle"). Every claim runs a strict DynamoDB conditional update:</p>
+      <div class="code">ConditionExpression =
+  "attribute_exists(donation_id)
+   AND quantity_available &gt;= :qty
+   AND #ver = :expected_ver"
+
+UpdateExpression =
+  "SET quantity_available = quantity_available - :qty,
+       #ver = #ver + :one, ..."</div>
+      <p>Two simultaneous requests race cleanly: one commits (<span class="mono">200 OK</span>), the other fails atomically (<span class="mono">409 Conflict</span>) with the latest stock count and logs a <span class="mono">race_blocked</span> alert.</p>
+    </div>
+  </div>
+
+  <h2>5. QA &amp; Verification Summary</h2>
+  <table>
+    <thead>
+      <tr><th>Verification Check</th><th>Coverage / Input</th><th>Result</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>PIN validation &amp; geo distance</td><td>Valid North India PINs, unknown-prefix fallback, 6 bad formats, haversine check</td><td class="mono">PASS</td></tr>
+      <tr><td>Allocation priority &amp; partial fills</td><td>Scarce 25-blanket supply vs 70 demand (Srinagar −2°C vs Jaipur 9.5°C)</td><td class="mono">PASS</td></tr>
+      <tr><td>Empty inventory &amp; 100% fulfilled</td><td>Zero stock returns exact unmet gap; full stock returns 100% coverage cleanly</td><td class="mono">PASS</td></tr>
+      <tr><td>10-thread concurrency stress test</td><td>10 simultaneous claims on same bundle version → 1 winner, 9 HTTP 409 blocks</td><td class="mono">PASS</td></tr>
+      <tr><td>API lifecycle, CORS &amp; mid-route edits</td><td>OPTIONS, seed, CRUD, stale PATCH 409, bad JSON 400, dry-run vs commit + SNS</td><td class="mono">PASS</td></tr>
+      <tr><td>Open-Meteo failure &amp; EventBridge</td><td>TimeoutError fallback to regional baseline temp; cron handler emits SNS alerts</td><td class="mono">PASS</td></tr>
+      <tr><td>IaC template validation</td><td><span class="mono">cloudformation.yaml</span>, <span class="mono">template.yaml</span>, <span class="mono">amplify.yml</span></td><td class="mono">PASS</td></tr>
+      <tr><td>Visual UI &amp; mobile QA</td><td>Headless Chrome at 1440×900 and 500×844; fixed Delhi map label clustering</td><td class="mono">PASS</td></tr>
+    </tbody>
+  </table>
+  <p>Full test run finished in <strong>0.45 s</strong> (<span class="mono">pytest backend/tests/test_warmthgrid.py -v</span>). Packaging verified via <span class="mono">python deploy_aws.py --package-only</span> → <span class="mono">18,098 bytes</span>. Live HTTP smoke test confirmed <span class="mono">84.8%</span> demand coverage across 21 route legs on seeded data.</p>
+
+  <h2>6. Deployment &amp; Roadmap</h2>
+  <p><strong>1-Command AWS Deploy:</strong> <span class="mono">.\deploy.ps1 -Region ap-south-1 -Seed</span> (or <span class="mono">./deploy.sh</span>) packages the Lambda zip, creates/updates the CloudFormation stack via <span class="mono">boto3</span> (no manual AWS CLI setup needed), writes the live API Gateway endpoint into <span class="mono">frontend/config.js</span>, seeds sample data, and prints exact AWS Console URLs for demo verification.</p>
+  <h3>Planned Post-Hackathon Upgrades</h3>
+  <ul>
+    <li><strong>Two-way SMS / WhatsApp intake:</strong> let shelter caretakers update headcount and blanket needs with a single text reply.</li>
+    <li><strong>QR bundle tags:</strong> scan donated sacks at pickup and shelter dropoff to verify chain of custody offline.</li>
+    <li><strong>Optional NGO auth (Cognito):</strong> keep the public cold-wave map zero-login while granting verified volunteers batch dispatch permissions.</li>
+    <li><strong>Historical cold-wave forecasting:</strong> pre-position donor stock 48 hours ahead of IMD frost warnings.</li>
+  </ul>
+
+  <h2>7. Attribution &amp; AI Tools Disclosure</h2>
+  <div class="disclosure">
+    <strong>AI Tools Used (mandatory disclosure):</strong> Google Antigravity (Gemini) was used to help scaffold backend Lambda handlers, CloudFormation/SAM templates, frontend CSS/JS, automated pytest cases, and documentation drafts. Every algorithm, edge-case test, template check, and rendered screenshot was verified against the live codebase before submission.<br><br>
+    <strong>Third-Party Credits:</strong> Weather readings via Open-Meteo (CC BY 4.0, no API key required). Slide chart rendering via Chart.js (MIT). Python dependencies: stdlib, <span class="mono">boto3</span> (Apache 2.0), <span class="mono">pytest</span> (MIT), <span class="mono">PyYAML</span> (MIT). Demo shelters use public civic landmarks with synthetic stock counts — zero personal data.
+  </div>
+
+  <footer class="foot">
+    <span>WarmthGrid · WeMakeDevs AWS Winter Hacks 2026</span>
+    <span class="mono">All commits authored within Dec 17–20, 2026</span>
+  </footer>
+</body>
+</html>

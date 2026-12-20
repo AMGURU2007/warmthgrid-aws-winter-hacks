@@ -1,0 +1,111 @@
+/* Three-layer design token system: Primitive -> Semantic -> Component */
+:root {
+  /* Layer 1: Primitives */
+  --p-paper-50: #F6F3EC;
+  --p-paper-0: #FFFFFF;
+  --p-paper-100: #EDE8DE;
+  --p-paper-200: #DFD9CC;
+  --p-ink-950: #11161C;
+  --p-ink-900: #19212B;
+  --p-ink-800: #222C38;
+  --p-ink-700: #313E4E;
+  --p-ink-500: #5B6777;
+  --p-ink-400: #7B8796;
+  --p-ink-200: #CBD3DC;
+  --p-ink-100: #E6E9ED;
+  --p-ember-600: #C24E1E;
+  --p-ember-500: #D9602B;
+  --p-ember-100: #FBE9E0;
+  --p-frost-600: #1E5F9E;
+  --p-frost-400: #5B9EE0;
+  --p-frost-100: #E6F0FA;
+  --p-pine-600: #1B6E50;
+  --p-pine-400: #42AE84;
+  --p-pine-100: #E3F4EC;
+  --p-crimson-600: #B32E2E;
+  --p-crimson-400: #E26262;
+  --p-crimson-100: #FCE8E8;
+  --p-amber-600: #A56308;
+  --p-amber-100: #FDF3DF;
+
+  /* Typography */
+  --font-sans: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  --font-mono: "Cascadia Code", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Spacing & Radius */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  /* Layer 2: Semantic (Light mode default) */
+  --bg-page: var(--p-paper-50);
+  --bg-surface: var(--p-paper-0);
+  --bg-subtle: var(--p-paper-100);
+  --border-color: var(--p-paper-200);
+  --text-primary: var(--p-ink-900);
+  --text-secondary: var(--p-ink-500);
+  --text-muted: var(--p-ink-400);
+  --accent-warm: var(--p-ember-600);
+  --accent-warm-hover: #A63F15;
+  --accent-warm-soft: var(--p-ember-100);
+  --accent-cold: var(--p-frost-600);
+  --accent-cold-soft: var(--p-frost-100);
+  --accent-ok: var(--p-pine-600);
+  --accent-ok-soft: var(--p-pine-100);
+  --accent-alert: var(--p-crimson-600);
+  --accent-alert-soft: var(--p-crimson-100);
+  --accent-warn: var(--p-amber-600);
+  --accent-warn-soft: var(--p-amber-100);
+  --shadow-card: 0 1px 2px rgba(17, 22, 28, 0.05), 0 4px 12px rgba(17, 22, 28, 0.03);
+  --map-bg: #EFECE4;
+  --map-grid: #DDD6C8;
+  --map-land: #E7E2D6;
+  --map-stroke: #C6BEAE;
+
+  /* Layer 3: Component tokens */
+  --topbar-bg: rgba(246, 243, 236, 0.92);
+  --btn-primary-bg: var(--accent-warm);
+  --btn-primary-fg: #FFFFFF;
+  --btn-secondary-bg: var(--bg-surface);
+  --btn-secondary-fg: var(--text-primary);
+  --btn-secondary-border: var(--border-color);
+  --input-bg: var(--bg-surface);
+  --modal-backdrop: rgba(17, 22, 28, 0.52);
+}
+
+[data-theme="dark"] {
+  --bg-page: var(--p-ink-950);
+  --bg-surface: #182029;
+  --bg-subtle: #1E2834;
+  --border-color: #2B3746;
+  --text-primary: #ECEAE4;
+  --text-secondary: #A4B0BE;
+  --text-muted: #7C8897;
+  --accent-warm: #E27141;
+  --accent-warm-hover: #EB8256;
+  --accent-warm-soft: rgba(226, 113, 65, 0.16);
+  --accent-cold: var(--p-frost-400);
+  --accent-cold-soft: rgba(91, 158, 224, 0.15);
+  --accent-ok: var(--p-pine-400);
+  --accent-ok-soft: rgba(66, 174, 132, 0.15);
+  --accent-alert: var(--p-crimson-400);
+  --accent-alert-soft: rgba(226, 98, 98, 0.16);
+  --accent-warn: #E8A641;
+  --accent-warn-soft: rgba(232, 166, 65, 0.15);
+  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.28);
+  --map-bg: #141B23;
+  --map-grid: #222D3A;
+  --map-land: #1B2531;
+  --map-stroke: #334152;
+  --topbar-bg: rgba(17, 22, 28, 0.90);
+  --btn-primary-fg: #11161C;
+  --modal-backdrop: rgba(0, 0, 0, 0.68);
+}

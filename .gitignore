@@ -1,0 +1,29 @@
+# Secrets & credentials
+.env
+.env.*
+*.pem
+*.key
+aws_credentials*
+deploy_config.local.json
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.aws-sam/
+backend/.build/
+
+# Node / misc
+node_modules/
+.DS_Store
+Thumbs.db
+
+# Generated temp files
+*.log
+tmp/
+qa_screenshots/

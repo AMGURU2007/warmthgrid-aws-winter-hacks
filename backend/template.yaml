@@ -1,0 +1,164 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  WarmthGrid — Real-Time Winter Blanket & Shelter Relief Coordinator.
+  Free-Tier-friendly serverless stack: API Gateway (HTTP API v2), Lambda (Python 3.12),
+  DynamoDB (3 on-demand tables with conditional writes), EventBridge schedule, SNS alerts,
+  and CloudWatch structured logs.
+
+Parameters:
+  AllowedOrigin:
+    Type: String
+    Default: '*'
+    Description: CORS origin allowed for the Amplify frontend (set to your Amplify URL in production).
+  AlertEmail:
+    Type: String
+    Default: ''
+    Description: Optional email address to subscribe to the WarmthGrid SNS cold-wave alerts topic.
+
+Conditions:
+  HasAlertEmail: !Not [!Equals [!Ref AlertEmail, '']]
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Timeout: 15
+    MemorySize: 256
+    Environment:
+      Variables:
+        STORAGE_BACKEND: dynamodb
+        SHELTERS_TABLE: !Ref SheltersTable
+        DONATIONS_TABLE: !Ref DonationsTable
+        ALERTS_TABLE: !Ref AlertsTable
+        SNS_TOPIC_ARN: !Ref DispatchAlertsTopic
+        ALLOWED_ORIGIN: !Ref AllowedOrigin
+
+Resources:
+  SheltersTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: WarmthGridShelters
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: shelter_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: shelter_id
+          KeyType: HASH
+
+  DonationsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: WarmthGridDonations
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: donation_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: donation_id
+          KeyType: HASH
+
+  AlertsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: WarmthGridAlerts
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: alert_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: alert_id
+          KeyType: HASH
+
+  DispatchAlertsTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: warmthgrid-dispatch-alerts
+
+  DispatchEmailSubscription:
+    Type: AWS::SNS::Subscription
+    Condition: HasAlertEmail
+    Properties:
+      TopicArn: !Ref DispatchAlertsTopic
+      Protocol: email
+      Endpoint: !Ref AlertEmail
+
+  WarmthGridHttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      Name: warmthgrid-http-api
+      CorsConfiguration:
+        AllowOrigins:
+          - !Ref AllowedOrigin
+        AllowHeaders:
+          - Content-Type
+          - Authorization
+          - X-Requested-With
+        AllowMethods:
+          - GET
+          - POST
+          - PATCH
+          - OPTIONS
+
+  WarmthGridApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: warmthgrid-api
+      CodeUri: .
+      Handler: src.handlers.api_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref SheltersTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref DonationsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref AlertsTable
+        - SNSPublishMessagePolicy:
+            TopicName: !GetAtt DispatchAlertsTopic.TopicName
+      Events:
+        AnyRoot:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmthGridHttpApi
+            Path: /{proxy+}
+            Method: ANY
+
+  ColdWaveMonitorFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: warmthgrid-coldwave-monitor
+      CodeUri: .
+      Handler: src.handlers.coldwave_monitor_handler
+      Timeout: 30
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref SheltersTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref AlertsTable
+        - SNSPublishMessagePolicy:
+            TopicName: !GetAtt DispatchAlertsTopic.TopicName
+      Events:
+        ColdWaveSchedule:
+          Type: Schedule
+          Properties:
+            Name: warmthgrid-coldwave-schedule
+            Schedule: rate(30 minutes)
+            Enabled: true
+            Input: '{"allow_live_network": true}'
+
+Outputs:
+  ApiBaseUrl:
+    Description: Base URL of WarmthGrid HTTP API v2 (paste into frontend/config.js)
+    Value: !Sub 'https://${WarmthGridHttpApi}.execute-api.${AWS::Region}.amazonaws.com'
+  SheltersTableName:
+    Value: !Ref SheltersTable
+  DonationsTableName:
+    Value: !Ref DonationsTable
+  AlertsTableName:
+    Value: !Ref AlertsTable
+  DispatchAlertsTopicArn:
+    Value: !Ref DispatchAlertsTopic
+  ApiFunctionName:
+    Value: !Ref WarmthGridApiFunction
+  ColdWaveFunctionName:
+    Value: !Ref ColdWaveMonitorFunction

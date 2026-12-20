@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 470" width="1120" height="470" role="img" aria-label="WarmthGrid AWS Serverless Architecture Diagram">
+  <defs>
+    <style>
+      .bg { fill: #F7F5F0; }
+      .panel { fill: #FFFFFF; stroke: #D5CFC4; stroke-width: 1.5; rx: 12; }
+      .aws-box { fill: #F1F5F9; stroke: #94A3B8; stroke-width: 1.5; stroke-dasharray: 6 4; rx: 14; }
+      .svc { fill: #FFFFFF; stroke: #1E293B; stroke-width: 1.5; rx: 10; }
+      .svc-amber { fill: #FFF4EC; stroke: #C85524; stroke-width: 1.8; rx: 10; }
+      .svc-blue { fill: #EFF6FF; stroke: #2B6CB0; stroke-width: 1.8; rx: 10; }
+      .svc-green { fill: #ECFDF5; stroke: #1F7A5A; stroke-width: 1.8; rx: 10; }
+      .svc-purple { fill: #F5F3FF; stroke: #6D28D9; stroke-width: 1.8; rx: 10; }
+      .svc-rose { fill: #FEF2F2; stroke: #B83232; stroke-width: 1.8; rx: 10; }
+      .title { font: 700 18px system-ui, -apple-system, sans-serif; fill: #1B2430; }
+      .sub { font: 500 12px system-ui, -apple-system, sans-serif; fill: #526071; }
+      .lbl { font: 700 13px system-ui, -apple-system, sans-serif; fill: #1B2430; }
+      .small { font: 500 11px system-ui, -apple-system, sans-serif; fill: #475569; }
+      .mono { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #334155; }
+      .arrow { stroke: #334155; stroke-width: 1.8; fill: none; marker-end: url(#arr); }
+      .arrow-hot { stroke: #C85524; stroke-width: 2; fill: none; marker-end: url(#arrHot); }
+      .arrow-blue { stroke: #2B6CB0; stroke-width: 1.8; fill: none; marker-end: url(#arrBlue); }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrHot" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#C85524"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2B6CB0"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1120" height="470"/>
+  <text x="32" y="36" class="title">WarmthGrid — AWS Serverless Relief Coordination Architecture</text>
+  <text x="32" y="56" class="sub">6 core AWS services (Free Tier friendly) + CloudWatch Logs · Atomic DynamoDB locking · Scheduled cold-wave alerts</text>
+
+  <!-- AWS Cloud Boundary -->
+  <rect class="aws-box" x="210" y="76" width="720" height="364"/>
+  <text x="230" y="100" class="lbl" fill="#475569">AWS Cloud (Free Tier / On-Demand · Region: ap-south-1 / configurable)</text>
+
+  <!-- Left External: Users -->
+  <rect class="panel" x="28" y="160" width="150" height="104"/>
+  <text x="103" y="196" text-anchor="middle" class="lbl">Volunteers, Donors</text>
+  <text x="103" y="215" text-anchor="middle" class="lbl">&amp; Judges</text>
+  <text x="103" y="238" text-anchor="middle" class="small">Desktop &amp; Mobile</text>
+  <text x="103" y="253" text-anchor="middle" class="small">Zero Login Wall</text>
+
+  <!-- Amplify -->
+  <rect class="svc-amber" x="236" y="128" width="144" height="84"/>
+  <text x="308" y="156" text-anchor="middle" class="lbl">AWS Amplify</text>
+  <text x="308" y="175" text-anchor="middle" class="small">Static SPA Hosting</text>
+  <text x="308" y="193" text-anchor="middle" class="mono">HTTPS · Light/Dark</text>
+
+  <!-- API Gateway -->
+  <rect class="svc-purple" x="236" y="238" width="144" height="86"/>
+  <text x="308" y="266" text-anchor="middle" class="lbl">API Gateway</text>
+  <text x="308" y="285" text-anchor="middle" class="small">HTTP API v2 + CORS</text>
+  <text x="308" y="303" text-anchor="middle" class="mono">REST JSON Routes</text>
+
+  <!-- EventBridge -->
+  <rect class="svc-rose" x="236" y="346" width="144" height="74"/>
+  <text x="308" y="374" text-anchor="middle" class="lbl">EventBridge</text>
+  <text x="308" y="392" text-anchor="middle" class="small">Scheduled Rule</text>
+  <text x="308" y="408" text-anchor="middle" class="mono">rate(30 minutes)</text>
+
+  <!-- Lambda API -->
+  <rect class="svc-amber" x="436" y="160" width="184" height="114"/>
+  <text x="528" y="188" text-anchor="middle" class="lbl">AWS Lambda (Python 3.12)</text>
+  <text x="528" y="207" text-anchor="middle" class="mono">warmthgrid-api</text>
+  <text x="528" y="229" text-anchor="middle" class="small">• Priority allocation solver</text>
+  <text x="528" y="246" text-anchor="middle" class="small">• Conditional claim guard</text>
+  <text x="528" y="263" text-anchor="middle" class="small">• Demo seed &amp; CRUD API</text>
+
+  <!-- Lambda Monitor -->
+  <rect class="svc-blue" x="436" y="310" width="184" height="106"/>
+  <text x="528" y="338" text-anchor="middle" class="lbl">AWS Lambda (Python 3.12)</text>
+  <text x="528" y="357" text-anchor="middle" class="mono">warmthgrid-coldwave</text>
+  <text x="528" y="379" text-anchor="middle" class="small">• Polls shelter PIN temps</text>
+  <text x="528" y="396" text-anchor="middle" class="small">• Threshold &lt;= 6°C trigger</text>
+
+  <!-- DynamoDB Stack -->
+  <rect class="svc-green" x="684" y="124" width="218" height="170"/>
+  <text x="793" y="150" text-anchor="middle" class="lbl">Amazon DynamoDB</text>
+  <text x="793" y="167" text-anchor="middle" class="small">On-Demand · Conditional Writes</text>
+  <rect x="702" y="180" width="182" height="30" rx="6" fill="#FFFFFF" stroke="#1F7A5A" stroke-width="1"/>
+  <text x="793" y="199" text-anchor="middle" class="mono">WarmthGridShelters (ver lock)</text>
+  <rect x="702" y="218" width="182" height="30" rx="6" fill="#FFFFFF" stroke="#1F7A5A" stroke-width="1"/>
+  <text x="793" y="237" text-anchor="middle" class="mono">WarmthGridDonations (atomic)</text>
+  <rect x="702" y="256" width="182" height="30" rx="6" fill="#FFFFFF" stroke="#1F7A5A" stroke-width="1"/>
+  <text x="793" y="275" text-anchor="middle" class="mono">WarmthGridAlerts (audit log)</text>
+
+  <!-- SNS -->
+  <rect class="svc-rose" x="684" y="314" width="106" height="96"/>
+  <text x="737" y="346" text-anchor="middle" class="lbl">Amazon SNS</text>
+  <text x="737" y="366" text-anchor="middle" class="small">Cold-Wave &amp;</text>
+  <text x="737" y="381" text-anchor="middle" class="small">Dispatch Topic</text>
+  <text x="737" y="398" text-anchor="middle" class="mono">Email / JSON</text>
+
+  <!-- CloudWatch -->
+  <rect class="svc" x="802" y="314" width="100" height="96"/>
+  <text x="852" y="346" text-anchor="middle" class="lbl">CloudWatch</text>
+  <text x="852" y="366" text-anchor="middle" class="small">Structured</text>
+  <text x="852" y="381" text-anchor="middle" class="small">JSON Logs</text>
+  <text x="852" y="398" text-anchor="middle" class="mono">Audit Trail</text>
+
+  <!-- Right External: Open-Meteo -->
+  <rect class="panel" x="954" y="160" width="140" height="84"/>
+  <text x="1024" y="191" text-anchor="middle" class="lbl">Open-Meteo API</text>
+  <text x="1024" y="210" text-anchor="middle" class="small">Live 2m Temp &amp;</text>
+  <text x="1024" y="226" text-anchor="middle" class="small">Wind (4s fallback)</text>
+
+  <!-- Right External: Coordinators -->
+  <rect class="panel" x="954" y="320" width="140" height="84"/>
+  <text x="1024" y="352" text-anchor="middle" class="lbl">Field Teams</text>
+  <text x="1024" y="371" text-anchor="middle" class="small">Instant Alerts</text>
+  <text x="1024" y="387" text-anchor="middle" class="small">SMS / Email</text>
+
+  <!-- Arrows -->
+  <path class="arrow-hot" d="M 178 192 L 234 170"/>
+  <path class="arrow" d="M 308 212 L 308 236"/>
+  <path class="arrow-hot" d="M 380 270 L 434 232"/>
+  <path class="arrow-blue" d="M 380 383 L 434 374"/>
+
+  <path class="arrow" d="M 620 206 L 682 206"/>
+  <path class="arrow" d="M 620 330 C 652 330, 650 272, 682 272"/>
+  <path class="arrow-hot" d="M 620 248 C 654 248, 646 344, 682 344"/>
+  <path class="arrow-hot" d="M 620 374 L 682 374"/>
+  <path class="arrow" d="M 620 264 C 668 264, 658 302, 852 312"/>
+  <path class="arrow" d="M 620 400 C 660 426, 800 426, 852 412"/>
+
+  <!-- Open-Meteo -->
+  <path class="arrow-blue" d="M 620 318 C 646 270, 640 112, 830 112 C 926 112, 956 144, 995 158"/>
+  <path class="arrow-hot" d="M 790 362 L 952 362"/>
+
+  <!-- Labels on key edges -->
+  <text x="192" y="168" class="mono">HTTPS</text>
+  <text x="386" y="242" class="mono">JSON</text>
+  <text x="625" y="198" class="mono">Cond. R/W</text>
+  <text x="862" y="308" class="mono">Logs</text>
+</svg>
