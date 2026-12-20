@@ -196,15 +196,17 @@ def test_api_lifecycle_cors_and_edge_cases(fresh_store: LocalMemoryStore) -> Non
     assert preview["committed"] is False
     assert sum(d["quantity_available"] for d in fresh_store.list_donations()) == stock_before
 
-    # Allocation commit mutates stock & emits SNS notification
+    # Allocation commit mutates stock & emits SNS notification with zero self-conflicts
     code, committed, _ = call_api("POST", "/allocate", {"commit": True, "volunteer": "QA Bot"})
     assert code == 200
     assert committed["committed"] is True
     assert len(committed["committed_legs"]) > 0
+    assert committed["conflicts"] == []
     assert sum(d["quantity_available"] for d in fresh_store.list_donations()) < stock_before
     assert len(fresh_store.sns_outbox) >= 1
 
-    # Race-condition simulator endpoint works cleanly
+    # Re-seed so there is active stock available, then verify race-condition simulator
+    assert call_api("POST", "/demo/seed", {})[0] == 200
     code, race, _ = call_api("POST", "/claims/simulate-race", {"quantity": 3})
     assert code == 200
     assert race["winners"] == 1

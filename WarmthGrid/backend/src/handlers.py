@@ -19,11 +19,44 @@ from .seed_data import (
 )
 from .weather import COLD_WAVE_THRESHOLD_C, classify_cold_severity, fetch_weather_for_pin
 
+try:
+    from aws_lambda_powertools import Logger, Metrics
+    from aws_lambda_powertools.metrics import MetricUnit
+
+    _POWERTOOLS_LOGGER = Logger(service="warmthgrid")
+    _POWERTOOLS_METRICS = Metrics(namespace="WarmthGrid", service="warmthgrid")
+    _HAS_POWERTOOLS = True
+except ImportError:  # pragma: no cover - minimal zip fallback without Powertools layer
+    _POWERTOOLS_LOGGER = None
+    _POWERTOOLS_METRICS = None
+    MetricUnit = None  # type: ignore[assignment]
+    _HAS_POWERTOOLS = False
+
 ALLOWED_URGENCY = {"critical", "high", "medium", "low"}
 
 
 def _log(event_name: str, **fields: Any) -> None:
-    """Emit single-line structured JSON for Amazon CloudWatch Logs."""
+    """Emit structured JSON logs + EMF metrics via Powertools for AWS Lambda."""
+    if _HAS_POWERTOOLS and _POWERTOOLS_LOGGER is not None and _POWERTOOLS_METRICS is not None:
+        _POWERTOOLS_LOGGER.info(event_name, extra={"event_name": event_name, **fields})
+        _POWERTOOLS_METRICS.add_metric(name=f"event_{event_name}", unit=MetricUnit.Count, value=1)
+        if event_name == "conflict_blocked":
+            _POWERTOOLS_METRICS.add_metric(name="RaceConflictsBlocked", unit=MetricUnit.Count, value=1)
+        elif event_name == "cold_wave_check_complete":
+            _POWERTOOLS_METRICS.add_metric(
+                name="ColdWaveAlertsTriggered",
+                unit=MetricUnit.Count,
+                value=int(fields.get("alerts_triggered", 0)),
+            )
+        elif event_name == "allocation_committed":
+            _POWERTOOLS_METRICS.add_metric(
+                name="AllocationLegsCommitted",
+                unit=MetricUnit.Count,
+                value=int(fields.get("legs_committed", 0)),
+            )
+        print(json.dumps(_POWERTOOLS_METRICS.serialize_metric_set(), default=str))
+        _POWERTOOLS_METRICS.clear_metrics()
+        return
     entry = {"service": "warmthgrid", "event": event_name, "ts": utc_now_iso(), **fields}
     print(json.dumps(entry, default=str))
 
@@ -368,16 +401,22 @@ def _handle_allocate(store: Any, body: Dict[str, Any]) -> Dict[str, Any]:
 
     committed: List[Dict[str, Any]] = []
     conflicts: List[Dict[str, Any]] = []
+    # Track versions bumped by earlier legs in this same batch so multi-shelter
+    # splits don't self-conflict, while external concurrent writers still hit 409.
+    batch_versions: Dict[str, int] = {}
 
     for leg in plan["allocations"]:
+        don_id = str(leg["donation_id"])
+        expected_ver = batch_versions.get(don_id, int(leg["donation_version"]))
         try:
             res = store.atomic_claim_donation(
-                donation_id=str(leg["donation_id"]),
+                donation_id=don_id,
                 shelter_id=str(leg["shelter_id"]),
                 qty=int(leg["quantity"]),
                 volunteer=volunteer,
-                expected_version=int(leg["donation_version"]),
+                expected_version=expected_ver,
             )
+            batch_versions[don_id] = int(res["donation"]["version"])
             committed.append({
                 **leg,
                 "claim_id": res["claim"]["claim_id"],
@@ -386,7 +425,7 @@ def _handle_allocate(store: Any, body: Dict[str, Any]) -> Dict[str, Any]:
             })
         except ConflictError as exc:
             conflicts.append({
-                "donation_id": leg["donation_id"],
+                "donation_id": don_id,
                 "shelter_id": leg["shelter_id"],
                 "reason": str(exc),
             })

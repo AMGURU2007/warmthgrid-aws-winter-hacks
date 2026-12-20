@@ -27,3 +27,7 @@ Thumbs.db
 *.log
 tmp/
 qa_screenshots/
+WarmthGrid/qa_screenshots/
+WarmthGrid/dist/
+WarmthGrid/video_build/
+
