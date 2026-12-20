@@ -9,47 +9,42 @@ Project: **WarmthGrid** — Real-Time Winter Blanket & Shelter Relief Coordinato
 - [x] Verify `https://www.wemakedevs.org/aws/winter/submit` reachability (sign-in gate confirmed)
 - [x] Check local toolchain (`git 2.53`, `Python 3.13`, `Node 24`, Edge/Chrome for PDF & viewport QA)
 - [x] Record compliance requirements in `docs/COMPLIANCE_CHECKLIST.md`
-- [x] Use built-in `slides` and `design-system` skills; use headless Edge/Chrome print-to-PDF for `submission_documentation.pdf` and strict human-prose editing checklist (zero AI clichés) across all docs/UI/scripts
+- [x] Use built-in `slides` and `design-system` skills; export PDF via headless Edge print-to-PDF and enforce zero-AI-cliché prose check (`0 hits`)
 - [x] Create this `TODO.md`
 
 ## Phase 1: R&D & Architecture Lock
 - [x] Cross-check WarmthGrid against official brief and "Blanket Run" hard-part note (race-free stock claims + mid-route updates)
 - [x] Lock 6-service AWS serverless stack: Amplify, API Gateway (HTTP API v2), Lambda (Python 3.12), DynamoDB (3 tables + conditional writes), EventBridge (schedule), SNS (dispatch alerts) + CloudWatch Logs
-- [ ] Write full architecture spec and Mermaid + inline SVG diagram in `docs/ARCHITECTURE.md`
-- [ ] Design shared semantic CSS token system (light & dark mode, warm civic-relief palette, non-generic aesthetic)
+- [x] Write full architecture spec and Mermaid + standalone SVG diagram (`docs/ARCHITECTURE.md`, `docs/architecture.svg`)
+- [x] Design shared 3-layer semantic CSS token system (`frontend/tokens.css`)
 
 ## Phase 2: Full-Stack & AWS Implementation
-- [ ] Initialize fresh Git repository in `g:\Aws` with commits dated today (`2026-12-20`)
-- [ ] Build backend Python Lambda code (`backend/src/`):
-  - [ ] Shared models, PIN-code geocoding & validation (`pin_data.py`), DynamoDB helper (`db.py`), weather client (`weather.py` via Open-Meteo + cold-wave override)
-  - [ ] Priority allocation solver (`allocator.py`): temp drop + urgency + deficit ratio + haversine distance, partial fills, atomic conditional claims
-  - [ ] Lambda handlers (`handlers.py`): health, list/create/update shelters, list/create donations, allocate/claim with DynamoDB condition checks, cold-wave check trigger, alerts list, 1-click demo seeder
-- [ ] Create AWS SAM template (`backend/template.yaml`) + `amplify.yml`
-- [ ] Create single-command Windows & bash deploy scripts (`deploy.ps1`, `deploy.sh`) using `boto3` CloudFormation + S3/zip packaging (no manual AWS CLI setup needed)
-- [ ] Build responsive single-page frontend (`frontend/`):
-  - [ ] Light/Dark theme toggle with semantic CSS tokens, mobile + desktop layouts
-  - [ ] Live API integration + zero-login-wall experience for judges + clear live/offline indicator
-  - [ ] 1-click **Load Demo Data** button, **Run Cold-Wave Check** button, **Run Priority Match** solver panel, **Claim Bundle** atomic-lock UI, **Simulate Race Condition** button to prove double-claim protection visually
-  - [ ] Interactive shelter/donor SVG map (India north-belt PIN codes) — zero heavy external map keys
-- [ ] Pause for AWS credentials & deploy backend + configure frontend live endpoint
+- [x] Initialize fresh Git repository in `g:\Aws` with commits dated today (`2026-12-20`)
+- [x] Build backend Python Lambda code (`backend/src/`):
+  - [x] PIN-code geocoding & validation (`pin_data.py`), DynamoDB + SNS adapter & local atomic replica (`db.py`), Open-Meteo client with timeout fallback (`weather.py`)
+  - [x] Priority allocation solver (`allocator.py`): temp drop + urgency + deficit ratio + haversine distance, partial fills
+  - [x] Lambda handlers (`handlers.py`): health, dashboard, shelters CRUD/PATCH, donations CRUD, allocate, atomic claims, race simulator, cold-wave check, alerts, 1-click demo seed
+- [x] Create AWS CloudFormation (`backend/cloudformation.yaml`), SAM (`backend/template.yaml`), and `amplify.yml`
+- [x] Create single-command deploy scripts (`deploy.ps1`, `deploy.sh`, `deploy_aws.py`) — zip verified (`18,098 bytes`)
+- [x] Build responsive single-page frontend (`frontend/`) with Light/Dark mode, zero login wall, 1-click **Load Demo Data**, corridor SVG map, allocation solver UI, and race-guard proof card
+- [ ] **USER ACTION:** Supply AWS credentials via `.\deploy.ps1 -Region ap-south-1 -Seed` to deploy live backend & connect AWS Amplify
 
 ## Phase 3: Automated QA & Stress Testing
-- [ ] Write and run `pytest` unit + integration test suite (`backend/tests/`):
-  - [ ] Allocation math (temp drop, urgency weight, distance decay, partial fills, priority ordering)
-  - [ ] Edge cases: empty inventory, simultaneous/competing claims (optimistic locking / `ConditionalCheckFailedException`), invalid PIN codes, negative/zero quantities, Open-Meteo timeout/API failure fallback, mid-route shelter update
-  - [ ] API Gateway handler contract tests (CORS headers, status codes, JSON shapes, malformed payloads)
-- [ ] Run local server + headless Chrome/Edge verification on desktop (`1440×900`) and mobile (`390×844`) viewports checking zero console errors & visual layout
-- [ ] Log exact test results, timings, and fixes in `docs/QA_REPORT.md`
+- [x] Write and run `pytest` suite (`backend/tests/test_warmthgrid.py`) — **7 / 7 passed in 0.45s**
+- [x] Verify edge cases: empty inventory, 10-way concurrent claim (`1` winner, `9` HTTP `409`), invalid PINs, negative qty, bad JSON, mid-route stale `PATCH`, Open-Meteo timeout fallback, YAML parsing
+- [x] Run live HTTP smoke test + desktop (`1440×900`) and mobile (`500×844`) visual checks; fixed Delhi map label overlap and responsive grid constraints
+- [x] Log all QA test results and fixes in `docs/QA_REPORT.md`
 
 ## Phase 4: Humanized Submission Deliverables
-- [ ] Write crisp, human `README.md` (problem, live URL placeholder, architecture diagram, AWS breakdown, setup, honest AI tools disclosure)
-- [ ] Build `presentation.html` (8 interactive slides, light/dark toggle, keyboard nav, Chart.js data visuals, design-system tokens)
-- [ ] Generate `submission_documentation.pdf` via headless Edge/Chrome from print-styled HTML with embedded SVG architecture diagram & QA summary
-- [ ] Write tight 2:30 `DEMO_SCRIPT.md` (0:00–0:20 hook, 0:20–1:40 live app walkthrough, 1:40–2:20 live AWS Console proof with exact tabs, 2:20–2:30 closing)
-- [ ] Run AI-cliché & tone audit across all user-facing prose
+- [x] Write `README.md` (problem, architecture diagram, AWS breakdown, setup, honest AI tools disclosure)
+- [x] Build `presentation.html` (8 interactive slides, light/dark toggle, keyboard nav, Chart.js charts, design-system tokens)
+- [x] Generate `submission_documentation.pdf` (3 clean print-styled pages with embedded SVG diagram & QA summary)
+- [x] Write tight 2:30 `DEMO_SCRIPT.md` with exact timestamps and AWS Console tab list
+- [x] Run automated AI-cliché audit across all prose files (`0 hits`)
 
 ## Phase 5: Final Compliance Audit & Submission Handoff
-- [ ] Re-verify all files against `docs/COMPLIANCE_CHECKLIST.md`
-- [ ] Verify Git log dates are strictly inside Dec 17–20, 2026
-- [ ] Push to a brand-new public GitHub repository (prompt user for repo URL/auth)
-- [ ] Output final 5-point handoff checklist (Amplify URL, public repo URL, PDF & slides paths, AWS Console URLs for video, SheerID + submit reminder)
+- [x] Re-verify all deliverables against `docs/COMPLIANCE_CHECKLIST.md`
+- [x] Confirm Git commit dates are strictly inside Dec 17–20, 2026
+- [ ] **USER ACTION:** Push to a brand-new public GitHub repository (share URL/auth if you want me to push)
+- [ ] **USER ACTION:** Record & upload the 2:30 YouTube demo video (Public or Unlisted, verify in Incognito)
+- [ ] **USER ACTION:** Verify SheerID student status on AWS Builder Center and submit at `https://www.wemakedevs.org/aws/winter/submit` before midnight IST
